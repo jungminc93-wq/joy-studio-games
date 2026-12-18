@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>조이스튜디오 퍼즐 3종</title>
+<meta name="description" content="톡톡 2048, 10 만들기, 블럭 팡 1010 — 설치하면 인터넷 없이도 열리는 무료 퍼즐 게임 세 가지.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F2E6">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D1024">
+<link rel="icon" type="image/png" sizes="192x192" href="./toktok-2048/icon-192.png">
+<link rel="apple-touch-icon" href="./toktok-2048/icon-512.png">
+<link rel="stylesheet" href="./fonts/fonts.css">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #F7F2E6;
+    --panel: #FFFDF8;
+    --ink: #1B1F33;
+    --ink-2: #3C4257;
+    --muted: #62677C;
+    --line: rgba(27, 31, 51, .13);
+    --line-strong: rgba(27, 31, 51, .22);
+    --gold: #B57600;
+    --card-shadow: 0 1px 2px rgba(27, 31, 51, .06), 0 10px 26px rgba(27, 31, 51, .07);
+    --font-ui: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    --font-display: 'Jua', var(--font-ui);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0D1024;
+      --panel: #171B36;
+      --ink: #F1F2FB;
+      --ink-2: #CFD3EA;
+      --muted: #A2A8C6;
+      --line: rgba(240, 242, 255, .14);
+      --line-strong: rgba(240, 242, 255, .26);
+      --gold: #FFCB5C;
+      --card-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 14px 30px rgba(0, 0, 0, .32);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+    background-image: radial-gradient(120% 60% at 50% -10%, rgba(92, 200, 255, .10), transparent 60%),
+                      radial-gradient(90% 50% at 104% 108%, rgba(255, 205, 70, .12), transparent 60%);
+    background-repeat: no-repeat;
+  }
+  .wrap { width: min(100% - 40px, 940px); margin: 0 auto; }
+
+  header.top {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 22px 0 0;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -.01em; }
+  .brand .mark {
+    width: 30px; height: 30px; border-radius: 9px; flex: none;
+    background: linear-gradient(150deg, #5CC8FF 0%, #4CE0B3 48%, #FFD23F 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6);
+  }
+  .brand small { display: block; font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: .02em; }
+  .top a.quiet {
+    color: var(--ink-2); text-decoration: none; font-size: 14px; font-weight: 600;
+    padding: 10px 12px; border-radius: 10px; border: 1px solid transparent;
+  }
+  .top a.quiet:hover { border-color: var(--line); }
+
+  .hero { padding: 52px 0 30px; }
+  .eyebrow {
+    display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .04em;
+    color: var(--gold); margin-bottom: 12px;
+  }
+  h1 {
+    font-family: var(--font-display); font-weight: 400;
+    font-size: clamp(30px, 6vw, 46px); line-height: 1.24; letter-spacing: -.01em;
+    margin: 0 0 14px; text-wrap: balance;
+  }
+  .lead { font-size: clamp(15px, 2.4vw, 17px); color: var(--ink-2); max-width: 34em; margin: 0; }
+
+  .games { display: grid; gap: 16px; padding: 8px 0 12px; }
+  @media (min-width: 760px) { .games { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
+
+  a.card {
+    display: flex; flex-direction: column; gap: 12px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 20px;
+    padding: 20px 20px 18px; text-decoration: none; color: inherit;
+    box-shadow: var(--card-shadow);
+    transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+  }
+  a.card:hover, a.card:focus-visible {
+    transform: translateY(-2px); border-color: var(--line-strong);
+    box-shadow: 0 2px 4px rgba(27, 31, 51, .08), 0 16px 34px rgba(27, 31, 51, .11);
+  }
+  a.card:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .head { display: flex; align-items: center; gap: 12px; }
+  .head img { width: 56px; height: 56px; border-radius: 15px; display: block; flex: none; }
+  .card h2 {
+    margin: 0; font-family: var(--font-display); font-weight: 400;
+    font-size: 24px; line-height: 1.25; letter-spacing: -.01em;
+  }
+  .card p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+  .tag {
+    font-size: 12px; font-weight: 600; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px; white-space: nowrap;
+  }
+  .play { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; color: var(--gold); }
+
+  section.install {
+    margin: 34px 0 0; padding: 22px 22px 8px;
+    border: 1px dashed var(--line-strong); border-radius: 18px;
+  }
+  section.install h2 { margin: 0 0 4px; font-size: 17px; letter-spacing: -.01em; }
+  section.install p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+  .how { display: grid; gap: 18px; }
+  @media (min-width: 680px) { .how { grid-template-columns: 1fr 1fr; } }
+  .how h3 { margin: 0 0 6px; font-size: 14px; color: var(--ink); }
+  .how ol { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 14px; }
+  .how ol li { margin: 3px 0; }
+
+  footer {
+    margin-top: 46px; padding: 22px 0 40px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 13px; line-height: 1.7;
+  }
+  footer .row { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
+  footer a { color: var(--ink-2); text-underline-offset: 3px; }
+  footer .sep { color: var(--line-strong); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <span>조이스튜디오<small>에이서스</small></span>
+    </div>
+    <a class="quiet" href="./privacy/">개인정보처리방침</a>
+  </header>
+
+  <div class="hero">
+    <span class="eyebrow">무료 · 광고 없음 · 설치형 게임</span>
+    <h1>가볍게 한 판,<br>설치하면 인터넷 없이도.</h1>
+    <p class="lead">숫자와 블럭으로 노는 퍼즐 세 가지입니다. 회원가입도 로그인도 없이 바로 시작하고,
+      최고 기록은 이 기기에만 저장됩니다.</p>
+  </div>
+
+  <div class="games">
+
+    <a class="card" href="./toktok-2048/">
+      <div class="head">
+        <img src="./toktok-2048/icon-192.png" alt="" width="56" height="56">
+        <h2>톡톡 2048</h2>
+      </div>
+      <p>숫자 타일을 떨어뜨리고, 닿으면 합쳐집니다. 60초 안에 최고 점수에 도전하세요.</p>
+      <div class="tags">
+        <span class="tag">60초 타임어택</span>
+        <span class="tag">무한 모드</span>
+        <span class="tag">망치 · 폭탄</span>
+      </div>
+      <span class="play">플레이 →</span>
+    </a>
+
+    <a class="card" href="./make-ten/">
+      <div class="head">
+        <img src="./make-ten/icon-192.png" alt="" width="56" height="56">
+        <h2>10 만들기</h2>
+      </div>
+      <p>보드를 쓱 문질러 숫자를 묶고, 합이 딱 10이면 펑. 2~4명이 겨루는 가족 내기도 있습니다.</p>
+      <div class="tags">
+        <span class="tag">2분 타임어택</span>
+        <span class="tag">가족 내기</span>
+        <span class="tag">콤보 · 피버</span>
+      </div>
+      <span class="play">플레이 →</span>
+    </a>
+
+    <a class="card" href="./block-1010/">
+      <div class="head">
+        <img src="./block-1010/icon-192.png" alt="" width="56" height="56">
+        <h2>블럭 팡 1010</h2>
+      </div>
+      <p>8×8 보드에 블럭을 놓아 줄을 채우면 팡. 판이 막히기 전에 얼마나 버틸까요?</p>
+      <div class="tags">
+        <span class="tag">블록 퍼즐</span>
+        <span class="tag">줄 지우기</span>
+        <span class="tag">새로고침 1회</span>
+      </div>
+      <span class="play">플레이 →</span>
+    </a>
+
+  </div>
+
+  <section class="install">
+    <h2>홈 화면에 추가하면 앱처럼 열립니다</h2>
+    <p>한 번 열어 두면 전파가 약한 곳에서도 게임이 바로 시작됩니다.</p>
+    <div class="how">
+      <div>
+        <h3>아이폰 · 아이패드 (Safari)</h3>
+        <ol>
+          <li>게임을 연 뒤 아래쪽 <b>공유</b> 버튼을 누릅니다.</li>
+          <li><b>홈 화면에 추가</b>를 고르고 <b>추가</b>를 누릅니다.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>안드로이드 · 컴퓨터 (Chrome · Edge)</h3>
+        <ol>
+          <li>주소창 오른쪽의 <b>설치</b> 아이콘을 누릅니다.</li>
+          <li>없으면 브라우저 메뉴에서 <b>앱 설치</b>(또는 <b>홈 화면에 추가</b>)를 고릅니다.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="row">
+      <span>제작자명 조이스튜디오</span><span class="sep">·</span>
+      <span>상호 에이서스</span><span class="sep">·</span>
+      <span>대표자 조정민</span><span class="sep">·</span>
+      <a href="mailto:daycho931@outlook.com">daycho931@outlook.com</a>
+    </div>
+    <div class="row" style="margin-top:6px">
+      <a href="./privacy/">개인정보처리방침</a>
+      <span class="sep">·</span>
+      <span>최고 기록은 기기(브라우저)에만 저장되며 서버로 보내지 않습니다.</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

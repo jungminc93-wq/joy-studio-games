@@ -1,0 +1,11 @@
+/* Jua — 게임 화면의 제목·타일 숫자용 글꼴.
+ * Copyright 2018 The Jua Project Authors. SIL Open Font License 1.1 (같은 폴더의 OFL.txt).
+ * 패키지 안의 페이지에 쓰인 글자만 남긴 서브셋이며, 이 파일은 외부로 요청을 보내지 않습니다.
+ */
+@font-face {
+  font-family: 'Jua';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./jua-subset.woff2') format('woff2');
+}

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>개인정보처리방침 · Privacy Policy — 조이스튜디오</title>
+<meta name="description" content="톡톡 2048, 10 만들기, 블럭 팡 1010의 개인정보처리방침. 회원가입·로그인 없이 기기(브라우저)에만 기록을 저장하며 서버로 개인정보를 수집하지 않습니다.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F2E6">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D1024">
+<link rel="icon" type="image/png" sizes="192x192" href="../toktok-2048/icon-192.png">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #F7F2E6;
+    --panel: #FFFDF8;
+    --ink: #1B1F33;
+    --ink-2: #3C4257;
+    --muted: #62677C;
+    --line: rgba(27, 31, 51, .14);
+    --gold: #B57600;
+    --font-ui: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    --font-display: 'Jua', var(--font-ui);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0D1024; --panel: #171B36; --ink: #F1F2FB; --ink-2: #CFD3EA;
+      --muted: #A2A8C6; --line: rgba(240, 242, 255, .16); --gold: #FFCB5C;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--font-ui); line-height: 1.72;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { width: min(100% - 40px, 760px); margin: 0 auto; }
+  header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0 0; }
+  .back {
+    display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2);
+    text-decoration: none; font-size: 14px; font-weight: 600; padding: 10px 2px;
+  }
+  .back:hover { color: var(--ink); }
+  .brand { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
+  h1 {
+    font-family: var(--font-display); font-weight: 400; letter-spacing: -.01em;
+    font-size: clamp(26px, 5vw, 34px); line-height: 1.3; margin: 30px 0 6px;
+  }
+  .meta { margin: 0 0 22px; color: var(--muted); font-size: 14px; }
+  .summary {
+    background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--gold);
+    border-radius: 12px; padding: 16px 18px; margin: 0 0 30px; color: var(--ink-2); font-size: 15px;
+  }
+  .summary b { color: var(--ink); }
+  h2 {
+    font-size: 17px; letter-spacing: -.01em; margin: 30px 0 8px; padding-top: 6px;
+  }
+  h2 .num { color: var(--gold); font-family: var(--font-display); font-weight: 400; margin-right: 8px; }
+  p, li { color: var(--ink-2); font-size: 15px; }
+  p { margin: 8px 0; }
+  ul { margin: 8px 0; padding-left: 20px; }
+  li { margin: 5px 0; }
+  code {
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size: 13px;
+    background: rgba(127, 127, 160, .14); border-radius: 5px; padding: 1px 5px;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--ink); font-size: 13px; font-weight: 700; }
+  td { color: var(--ink-2); }
+  .divider { display: flex; align-items: center; gap: 14px; margin: 52px 0 8px; color: var(--muted); }
+  .divider::before, .divider::after { content: ""; height: 1px; background: var(--line); flex: 1; }
+  .divider span { font-size: 12px; font-weight: 700; letter-spacing: .12em; }
+  h2.en { font-family: var(--font-display); font-weight: 400; font-size: 19px; }
+  footer {
+    margin-top: 44px; padding: 22px 0 44px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 13px; line-height: 1.75;
+  }
+  footer a { color: var(--ink-2); }
+  .lang-note { font-size: 13px; color: var(--muted); margin-top: 26px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="back" href="../">← 게임 목록</a>
+    <span class="brand">조이스튜디오 · 에이서스</span>
+  </header>
+
+  <h1 id="ko">개인정보처리방침</h1>
+  <p class="meta">시행일 2026년 12월 18일 · 대상 게임: 톡톡 2048, 10 만들기, 블럭 팡 1010</p>
+
+  <p class="summary">
+    <b>본 게임은 회원가입·로그인 없이 브라우저 로컬 저장소(localStorage)에만 최고 기록을 저장하며,
+    별도의 개인정보를 서버로 수집·저장하지 않습니다.</b><br>
+    This game has no sign-up or login and stores your best score only in your browser's local storage
+    (localStorage). No personal information is collected or stored on a server.
+  </p>
+
+  <p>조이스튜디오(상호: 에이서스, 대표자: 조정민, 이하 "제작자")가 제공하는 톡톡 2048, 10 만들기,
+    블럭 팡 1010(이하 "게임")은 이용자의 개인정보를 소중하게 생각하며, 다음과 같이 처리 방침을 밝힙니다.</p>
+
+  <h2><span class="num">1</span>수집하는 개인정보</h2>
+  <p>게임은 <b>어떤 개인정보도 수집하지 않습니다.</b></p>
+  <ul>
+    <li>회원가입, 로그인, 결제 절차가 없습니다.</li>
+    <li>이름, 이메일, 전화번호, 생년월일, 주소를 묻지 않습니다.</li>
+    <li>위치, 연락처, 사진, 마이크, 카메라 등 기기의 정보에 접근하지 않습니다.</li>
+    <li>게임 이용 기록을 서버로 전송하지 않습니다. 게임에는 서버가 없습니다.</li>
+  </ul>
+
+  <h2><span class="num">2</span>기기에 저장되는 정보</h2>
+  <p>게임은 다음 값만 이용자의 브라우저 <code>localStorage</code>에 저장합니다. 이 값은 이용자의 기기를
+    떠나지 않으며, 제작자는 이를 볼 수 없습니다.</p>
+  <table>
+    <thead>
+      <tr><th>게임</th><th>저장 값</th><th>쓰임</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>톡톡 2048</td><td>최고 기록(60초·무한), 소리 설정, 달성한 미션</td><td>다음에 열었을 때 최고 기록과 설정을 그대로 보여 주기 위해</td></tr>
+      <tr><td>10 만들기</td><td>최고 기록, 소리 설정, 가족 내기 인원·시간·이름(별명)</td><td>내기 설정을 기억하고 순위를 매기기 위해</td></tr>
+      <tr><td>블럭 팡 1010</td><td>최고 기록, 소리 설정</td><td>다음에 열었을 때 최고 기록을 보여 주기 위해</td></tr>
+    </tbody>
+  </table>
+  <p>가족 내기에서 입력한 이름은 이용자가 직접 적은 별명이며, 서버로 전송되지 않고 기기에만 남습니다.
+    입력하지 않아도 게임을 즐길 수 있습니다.</p>
+
+  <h2><span class="num">3</span>쿠키 · 광고 · 분석 도구</h2>
+  <ul>
+    <li>쿠키를 사용하지 않습니다.</li>
+    <li>광고를 넣지 않으며, 광고 식별자에 접근하지 않습니다.</li>
+    <li>방문 통계·이용 분석 도구(애널리틱스)를 넣지 않습니다.</li>
+    <li>외부 서버에서 불러오는 스크립트, 글꼴, 이미지가 없습니다. 모든 파일은 게임과 함께 제공됩니다.</li>
+  </ul>
+
+  <h2><span class="num">4</span>제3자 제공 및 처리 위탁</h2>
+  <p>수집하는 개인정보가 없으므로 제3자에게 제공하거나 처리를 위탁하는 개인정보도 없습니다.</p>
+  <p>다만 게임 파일은 정적 웹 호스팅 서비스(GitHub Pages, Cloudflare Pages 등)를 통해 전송됩니다.
+    이때 호스팅 사업자는 서비스 제공에 필요한 범위에서 접속 기록(IP 주소, 브라우저 정보, 요청 시각)을
+    자체 정책에 따라 처리할 수 있습니다. 제작자는 이 기록을 게임 운영 외의 목적으로 사용하지 않습니다.</p>
+
+  <h2><span class="num">5</span>보관 기간과 삭제 방법</h2>
+  <p>기기에 저장된 값은 이용자가 지울 때까지 남습니다. 브라우저 설정에서 <b>사이트 데이터 삭제</b>를 하거나
+    게임을 홈 화면·앱 목록에서 지우면 함께 사라집니다.</p>
+
+  <h2><span class="num">6</span>아동의 개인정보</h2>
+  <p>게임은 개인정보를 수집하지 않으므로 만 13세 미만 아동의 개인정보도 수집하지 않습니다.
+    가족 내기는 같은 기기를 돌려가며 즐기는 방식이며, 별명 외에 아동의 정보를 입력하지 않습니다.</p>
+
+  <h2><span class="num">7</span>이용자의 권리</h2>
+  <p>제작자가 보관하는 개인정보가 없어 열람·정정·삭제를 요청할 대상이 없습니다. 기기에 저장된 기록은
+    위 5항의 방법으로 이용자가 직접 삭제할 수 있습니다.</p>
+
+  <h2><span class="num">8</span>문의처</h2>
+  <p>개인정보 처리에 관한 문의는 아래로 보내 주세요.</p>
+  <ul>
+    <li>제작자명: 조이스튜디오</li>
+    <li>상호: 에이서스</li>
+    <li>대표자: 조정민</li>
+    <li>이메일: <a href="mailto:daycho931@outlook.com">daycho931@outlook.com</a></li>
+  </ul>
+
+  <h2><span class="num">9</span>방침의 변경</h2>
+  <p>이 방침이 바뀌면 이 페이지에 변경 내용과 시행일을 게시합니다. 게임에 광고나 계정 기능이 추가되는 등
+    실제로 수집하는 정보가 생기면, 그 전에 방침을 고쳐 알립니다.</p>
+
+  <div class="divider"><span>ENGLISH</span></div>
+
+  <h1 id="en">Privacy Policy</h1>
+  <p class="meta">Effective December 18, 2026 · Applies to: Toktok 2048, Make Ten, Block Pang 1010</p>
+
+  <p class="summary">
+    <b>This game has no sign-up or login and stores your best score only in your browser's local storage
+    (localStorage). No personal information is collected or stored on a server.</b>
+  </p>
+
+  <p>These games are provided by JOI Studio (business name: Aesers; representative: Jo Jungmin; "we").
+    We do not collect personal information, and this policy explains exactly what that means.</p>
+
+  <h2 class="en"><span class="num">1</span>Information we collect</h2>
+  <p><b>None.</b> There is no account, no login, and no payment. We do not ask for your name, email address,
+    phone number, date of birth, or address, and the games do not access your location, contacts, photos,
+    microphone, or camera. Gameplay data is never sent to a server — the games have no server.</p>
+
+  <h2 class="en"><span class="num">2</span>What is stored on your device</h2>
+  <p>Each game saves only the following in your browser's <code>localStorage</code>. This data stays on your
+    device and is not visible to us.</p>
+  <ul>
+    <li><b>Toktok 2048</b> — best scores (60-second and endless), sound setting, completed mission.</li>
+    <li><b>Make Ten</b> — best score, sound setting, family-match player count, round length, and nicknames.</li>
+    <li><b>Block Pang 1010</b> — best score and sound setting.</li>
+  </ul>
+  <p>Nicknames in the family match are typed by the players themselves, are stored only on the device, and are
+    optional.</p>
+
+  <h2 class="en"><span class="num">3</span>Cookies, ads, and analytics</h2>
+  <p>We use no cookies, show no ads, access no advertising identifier, and include no analytics or tracking
+    tools. The games load no scripts, fonts, or images from third-party servers; every file ships with the game.</p>
+
+  <h2 class="en"><span class="num">4</span>Sharing with third parties</h2>
+  <p>Because we collect no personal information, there is nothing to share or to outsource. The game files are
+    delivered by a static hosting provider (such as GitHub Pages or Cloudflare Pages), which may process
+    standard access logs (IP address, browser information, request time) under its own policy in order to serve
+    the files. We do not use those logs for any purpose other than operating the games.</p>
+
+  <h2 class="en"><span class="num">5</span>Retention and deletion</h2>
+  <p>Data saved on your device remains until you delete it. Clearing site data in your browser settings, or
+    removing the game from your home screen or app list, deletes it.</p>
+
+  <h2 class="en"><span class="num">6</span>Children's privacy</h2>
+  <p>We collect no personal information, including from children under 13. The family match is played on a
+    single shared device and stores nothing beyond the nicknames the players type.</p>
+
+  <h2 class="en"><span class="num">7</span>Your rights</h2>
+  <p>We hold no personal information about you, so there is nothing to access, correct, or delete on our side.
+    Data on your device can be deleted by you as described in section 5.</p>
+
+  <h2 class="en"><span class="num">8</span>Contact</h2>
+  <p>JOI Studio · Aesers · Representative: Jo Jungmin · Email:
+    <a href="mailto:daycho931@outlook.com">daycho931@outlook.com</a></p>
+
+  <h2 class="en"><span class="num">9</span>Changes to this policy</h2>
+  <p>If this policy changes, we will post the change and its effective date on this page. If the games ever
+    begin collecting information (for example, ads or accounts), we will update this policy before that happens.</p>
+
+  <p class="lang-note">한국어 원문이 우선합니다. The Korean version is the authoritative text.</p>
+
+  <footer>
+    제작자명 조이스튜디오 · 상호 에이서스 · 대표자 조정민 · <a href="mailto:daycho931@outlook.com">daycho931@outlook.com</a><br>
+    <a href="../">게임 목록으로</a>
+  </footer>
+
+</div>
+</body>
+</html>
